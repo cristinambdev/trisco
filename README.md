@@ -1,4 +1,5 @@
-<!-- Introduces Trisco and explains how to use it and run it locally. -->
+
+
 # Trisco
 
 **Text adaptation, glossaries, and reading comprehension in one step.**
@@ -7,7 +8,7 @@ Trisco helps teachers create printable worksheets that support reading at grade 
 
 ## How to use Trisco
 
-The interface is in Swedish. The steps below include the labels you’ll see in the app.
+The steps below include the labels you’ll see in the app.
 
 1. Paste text, upload a file, or select **Testa med exempeltext** (Try sample text) to use a Swedish sample. An attached file takes precedence over pasted text.
 2. Choose the school year or education level, subject, and source language. Glossary definitions and questions can be in Swedish or in the source language (**Målspråket**).
