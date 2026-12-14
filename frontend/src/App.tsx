@@ -164,9 +164,8 @@ function buildWorksheetDocumentTitle(
 //*******************************************************************************
 // --- Loading status ---
 
-// Immediate status. The wake-up line replaces it only after a few seconds so a
-// warm request never flashes the cold-start explanation. Both lines say
-// elevbladet, which is what the teacher is waiting on.
+// The generic line also fits worksheets without a glossary. Only a slow
+// request without a successful backend response can show the wake-up line.
 const ADAPTING_STATUS = "Skapar elevbladet...";
 const SERVER_WAKING_STATUS =
   "Tjänsten startar upp – det första elevbladet kan ta upp till 45 sekunder...";
@@ -217,7 +216,9 @@ export function App() {
   const [formState, setFormState] = useState<AdaptationFormState>(INITIAL_FORM_STATE);
   const [worksheet, setWorksheet] = useState<AdaptationResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [loadingStatus, setLoadingStatus] = useState(ADAPTING_STATUS);
+  const [isBackendWarm, setIsBackendWarm] = useState(false);
+  const [showColdStartHint, setShowColdStartHint] = useState(false);
+  const coldStartTimerRef = useRef<number | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   // Browsers name "Spara som PDF" after document.title. The product sentence
   // stays until handleSubmit replaces it with "Trisco - <source>".
@@ -229,24 +230,6 @@ export function App() {
   // this node when a request starts, before the teacher has a sheet to read.
   const statusRef = useRef<HTMLOutputElement>(null);
 
-  // Swap the status once a request has already waited long enough to be a cold
-  // start. The cleanup clears the timer and restores the short line so the next
-  // attempt does not open on the wake-up message.
-  useEffect(() => {
-    if (!isLoading) {
-      return;
-    }
-
-    const timerId = setTimeout(() => {
-      setLoadingStatus(SERVER_WAKING_STATUS);
-    }, SERVER_WAKING_NOTICE_MS);
-
-    return () => {
-      clearTimeout(timerId);
-      setLoadingStatus(ADAPTING_STATUS);
-    };
-  }, [isLoading]);
-
   // Wake a sleeping free-tier container as soon as the teacher opens the page.
   // Failures stay silent: this effect must not set isLoading or error, or a
   // down backend would flash the banner before the teacher has submitted.
@@ -257,11 +240,19 @@ export function App() {
       controller.abort();
     }, HEALTH_WARMUP_TIMEOUT_MS);
 
-    fetch(`${API_BASE_URL}/health`, { signal: controller.signal }).catch(() => {});
+    fetch(`${API_BASE_URL}/health`, { signal: controller.signal })
+      .then((response) => {
+        if (response.ok && !controller.signal.aborted) {
+          setIsBackendWarm(true);
+        }
+      })
+      .catch(() => {});
 
     return () => {
       window.clearTimeout(timeoutId);
       controller.abort();
+      // The submit handler may still be awaiting adaptText() when App unmounts.
+      window.clearTimeout(coldStartTimerRef.current);
     };
   }, []);
 
@@ -354,7 +345,11 @@ export function App() {
   }
 
   //*******************************************************************************
-  // Ask the backend for a worksheet and keep the previous sheet if the call fails.
+  // A worksheet response confirms readiness even if the health probe fails.
+  /**
+   * Ask the backend for a worksheet and keep the previous sheet if the call fails.
+   * @returns A promise that settles after the request and its loading status are handled.
+   */
   async function handleSubmit(): Promise<void> {
     if (isLoading) {
       return;
@@ -369,19 +364,28 @@ export function App() {
 
     setIsLoading(true);
     setError(null);
+    if (!isBackendWarm) {
+      coldStartTimerRef.current = window.setTimeout(() => {
+        setShowColdStartHint(true);
+      }, SERVER_WAKING_NOTICE_MS);
+    }
 
     try {
       const result = await adaptText(formState);
+      setIsBackendWarm(true);
       setWorksheet(result);
       setDocumentTitle(buildWorksheetDocumentTitle(result, formState));
     } catch (err) {
       setError(toSwedishErrorMessage(err));
     } finally {
+      window.clearTimeout(coldStartTimerRef.current);
+      coldStartTimerRef.current = undefined;
+      setShowColdStartHint(false);
       setIsLoading(false);
     }
   }
 
-  //*******************************************************************************
+  /********************************************************************************/
   return (
     <>
       {/* The header sits outside <main> so its white bar and bottom rule can run
@@ -442,7 +446,8 @@ export function App() {
 
         {isLoading && (
           <output ref={statusRef} className="app-status no-print">
-            {loadingStatus}
+            {/* /health can confirm the backend is warm during an adaptation. */}
+            {!isBackendWarm && showColdStartHint ? SERVER_WAKING_STATUS : ADAPTING_STATUS}
           </output>
         )}
 
