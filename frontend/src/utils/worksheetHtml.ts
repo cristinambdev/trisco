@@ -17,14 +17,14 @@
 // htmlToPlainText, readingBlocks) and frontend/src/components/QuillEditor.tsx
 // (loads the HTML produced here).
 
-import type { AdaptationResponse, ComprehensionQuestion } from "../types/textbro";
+import type { AdaptationResponse, ComprehensionQuestion } from "../types/trisco";
 
 // --- Constants ---
 
-// Ruled answer space inside the editable document. 
+// Ruled answer space inside the editable document.
 const ANSWER_LINE = "_".repeat(72);
 
-// Quill's representation of an empty line. 
+// Quill's representation of an empty line.
 const BLANK_LINE = "<p><br></p>";
 
 // Block tags whose text content becomes one plain-text line when copying.

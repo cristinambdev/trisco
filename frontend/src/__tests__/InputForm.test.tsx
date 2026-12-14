@@ -14,7 +14,7 @@ import {
   MAX_SOURCE_CHARS,
   SOURCE_TOO_LONG_MESSAGE,
 } from "../services/adaptApi";
-import type { AdaptationFormState } from "../types/textbro";
+import type { AdaptationFormState } from "../types/trisco";
 import { InputForm } from "../components/InputForm";
 
 // --- Fixtures ---

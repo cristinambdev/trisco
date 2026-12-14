@@ -21,7 +21,7 @@
 ## Phase 2: Frontend Scaffolding & Components
 
 - [x] **T005** Scaffold Vite + React + TypeScript with Oxlint in `frontend/` and remove boilerplate SVG assets.
-- [x] **T006** Mirror Pydantic schemas in `frontend/src/types/textbro.ts`.
+- [x] **T006** Mirror Pydantic schemas in `frontend/src/types/trisco.ts`.
 - [x] **T007** Implement native `fetch` + `FormData` client in `frontend/src/services/adaptApi.ts`.
 - [x] **T008** Build teacher configuration form in `frontend/src/components/InputForm.tsx` (paste/file input, grade/subject/language fields, text mode selector, scaffold toggles).
 - [x] **T009** Build printable A4 worksheet preview in `frontend/src/components/WorksheetPreview.tsx`.

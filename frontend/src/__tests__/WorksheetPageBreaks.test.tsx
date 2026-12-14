@@ -6,7 +6,7 @@
 
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { AdaptationResponse } from "../types/textbro";
+import type { AdaptationResponse } from "../types/trisco";
 import { WorksheetPreview } from "../components/WorksheetPreview";
 
 vi.mock("../utils/printPageBreaks", async () => {

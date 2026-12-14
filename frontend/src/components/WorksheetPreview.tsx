@@ -7,7 +7,7 @@
 // not own that state. The teacher's edited HTML is held only in component
 // state (RAM, constitution.md Rule 4) and survives toggling until App passes
 // a new worksheet or unmounts this preview, at which point it is discarded.
-// AdaptationResponse itself is never mutated, so types/textbro.ts stays a
+// AdaptationResponse itself is never mutated, so types/trisco.ts stays a
 // pure mirror of schemas.py.
 //
 // Pictures are the same kind of session state: uploads, pastes, ARASAAC
@@ -29,7 +29,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import type { AdaptationResponse, ComprehensionQuestion } from "../types/textbro";
+import type { AdaptationResponse, ComprehensionQuestion } from "../types/trisco";
 import {
   measureSheetPageBreaks,
   samePageMarks,

@@ -8,7 +8,7 @@
 // mode, and scaffolds stay put. The file input ref empties the native picker
 // when App drops the file, including after the sample-text button.
 // Affects: frontend/src/App.tsx (owns formState/onChange/onSubmit/onClearText/
-// onClearFile), frontend/src/types/textbro.ts (AdaptationFormState, TextMode),
+// onClearFile), frontend/src/types/trisco.ts (AdaptationFormState, TextMode),
 // frontend/src/services/adaptApi.ts (MAX_SOURCE_CHARS, MAX_IMAGE_BYTES, same
 // caps as the API), backend/main.py (Form field names, defaults, the
 // 12,000-character guard, and the 5 MB image guard), backend/file_parser.py
@@ -23,7 +23,7 @@ import {
   imageExceedsLimit,
   pastedSourceExceedsLimit,
 } from "../services/adaptApi";
-import type { AdaptationFormState, TextMode } from "../types/textbro";
+import type { AdaptationFormState, TextMode } from "../types/trisco";
 
 // --- Props ---
 

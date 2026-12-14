@@ -8,7 +8,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 import { adaptText } from "../services/adaptApi";
-import type { AdaptationResponse } from "../types/textbro";
+import type { AdaptationResponse } from "../types/trisco";
 
 vi.mock("../services/adaptApi", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../services/adaptApi")>();

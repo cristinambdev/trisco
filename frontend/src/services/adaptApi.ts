@@ -8,7 +8,7 @@
 // the submit guards), backend/main.py (POST /api/adapt, same caps), and
 // frontend/src/__tests__/adaptApi.test.ts.
 
-import type { AdaptationFormState, AdaptationResponse } from "../types/textbro";
+import type { AdaptationFormState, AdaptationResponse } from "../types/trisco";
 
 // --- Constants ---
 

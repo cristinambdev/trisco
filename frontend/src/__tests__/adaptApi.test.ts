@@ -6,7 +6,7 @@
 // (toSwedishErrorMessage shows adaptText's Error.message).
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AdaptationFormState } from "../types/textbro";
+import type { AdaptationFormState } from "../types/trisco";
 import {
   ADAPT_REQUEST_TIMEOUT_MS,
   API_BASE_URL,

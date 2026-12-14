@@ -10,13 +10,13 @@
 // frontend/src/components/WorksheetPreview.tsx (worksheet, subject, onDismiss),
 // frontend/src/services/adaptApi.ts (adaptText, API_BASE_URL, and the 5 MB
 // image guard checked again here before the request), frontend/index.html (favicon),
-// frontend/public/textbro_logo.png (shared brand mark), and frontend/src/main.tsx.
+// frontend/public/trisco_logo.png (shared brand mark), and frontend/src/main.tsx.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { InputForm } from "./components/InputForm";
 import { WorksheetPreview } from "./components/WorksheetPreview";
 import { API_BASE_URL, IMAGE_TOO_LARGE_MESSAGE, adaptText, imageExceedsLimit } from "./services/adaptApi";
-import type { AdaptationFormState, AdaptationResponse } from "./types/textbro";
+import type { AdaptationFormState, AdaptationResponse } from "./types/trisco";
 import { stripHeadingMarks } from "./utils/worksheetHtml";
 
 // --- Sample Text ---
@@ -393,7 +393,7 @@ export function App() {
                 a duplicate label would only repeat "Trisco" to screen readers. */}
             <img
               className="app-logo"
-              src="/textbro_logo.png"
+              src="/trisco_logo.png"
               alt=""
               width={1397}
               height={867}

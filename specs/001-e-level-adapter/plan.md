@@ -15,7 +15,7 @@ Source text is capped at 12,000 characters (`MAX_SOURCE_CHARS = 12_000` in `back
 
 ## Frontend Module & Contract Design
 
-1. **`src/types/textbro.ts`** (Data Contracts)
+1. **`src/types/trisco.ts`** (Data Contracts)
    - Defines `TextMode` (`"simplified" | "chunked" | "original"`), `AdaptationFormState`, `GlossaryItem`, `ComprehensionQuestion`, `TextChunk`, and `AdaptationResponse`.
 
 2. **`src/services/adaptApi.ts`** (HTTP Client)
