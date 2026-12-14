@@ -12,10 +12,12 @@ import type { AdaptationFormState, AdaptationResponse } from "../types/trisco";
 
 // --- Constants ---
 
-// Shared host for adapt calls and the page-load health ping. One constant so
-// a future base URL change cannot wake a different server than the one that
-// adapts text. Affects: frontend/src/App.tsx.
-export const API_BASE_URL = "http://127.0.0.1:8000";
+// Vite reads VITE_API_BASE_URL at build time; a blank or unset value keeps local
+// development working. Share the URL so the page-load health ping wakes the same
+// backend that handles adaptation. Affects: frontend/src/App.tsx.
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/$/, "") ||
+  "http://127.0.0.1:8000";
 
 // Free-tier hosts sleep the API process. 75s covers that cold start plus Gemini
 // generation; a shorter wait aborts a request that would still have succeeded.
